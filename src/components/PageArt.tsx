@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Picture } from "./Picture";
 
 /*
  * The page's engraving, in its second life.
@@ -69,7 +70,7 @@ export function PageArt({ src }: { src: string }) {
 
   return (
     <div className="page-art" ref={ref} aria-hidden="true">
-      <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
+      <Picture src={src} alt="" loading="lazy" decoding="async" draggable={false} />
     </div>
   );
 }

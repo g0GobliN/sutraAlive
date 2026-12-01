@@ -249,6 +249,7 @@ export function Docs() {
             className="docs-hero__art"
             src="/assets/art/tablet.png"
             caption="plate i · the field tablet"
+            loading="eager"
           />
         </div>
       </header>

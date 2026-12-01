@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Picture } from "../components/Picture";
 import { RECOVERY, type RecoveryBlock } from "./recovery-blocks";
 
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
@@ -58,7 +59,7 @@ function renderBlock(block: RecoveryBlock, index: number) {
   if (block.t === "img")
     return (
       <figure className="legal__figure" key={index}>
-        <img src={block.src} alt={block.alt} loading="lazy" />
+        <Picture src={block.src} alt={block.alt} loading="lazy" />
       </figure>
     );
   if (block.t === "table")

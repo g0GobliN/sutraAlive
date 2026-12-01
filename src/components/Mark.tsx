@@ -10,9 +10,11 @@
  * One emblem, three sizes: 30px header, 34px footer, 28px on mobile. Never a
  * second, simplified "small" logo — the same drawing everywhere.
  */
+import { Picture } from "./Picture";
+
 export function Mark({ className }: { className?: string }) {
   return (
-    <img
+    <Picture
       className={`mark${className ? ` ${className}` : ""}`}
       src="/assets/mark-sm.png"
       alt=""

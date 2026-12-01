@@ -1,14 +1,47 @@
+import { useEffect, useState } from "react";
 import { Retro } from "../components/Retro";
 import { CLIENTS, DOCS_LINKS, type Client } from "../data";
 import { SPRITE_SURFACES } from "../sprites";
 
-const FEATURED: string[] = ["hermes", "deepseek", "opencode"];
+const PER_PAGE = 3;
+const PAGE_MS = 5000;
+const SLOT_MS = 600;
 
-const featured = FEATURED.map((id) => CLIENTS.find((client) => client.id === id)).filter(
-  (client): client is Client => Boolean(client),
-);
+const TARGETS: Client[] = CLIENTS.filter((client) => client.automatic);
+
+const PAGES: Client[][] = [];
+for (let index = 0; index < TARGETS.length; index += PER_PAGE) {
+  PAGES.push(TARGETS.slice(index, index + PER_PAGE));
+}
 
 export function Surfaces() {
+  const [page, setPage] = useState(0);
+  // the cards on screen: a slot only changes when its replacement is ready,
+  // so nothing is pulled before the next target takes its place
+  const [slots, setSlots] = useState<Client[]>(PAGES[0]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPage((current) => (current + 1) % PAGES.length);
+    }, PAGE_MS);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const swaps = PAGES[page].map((client, index) =>
+      window.setTimeout(() => {
+        setSlots((current) => {
+          const next = [...current];
+          next[index] = client;
+          return next;
+        });
+      }, index * SLOT_MS),
+    );
+
+    return () => swaps.forEach((swap) => window.clearTimeout(swap));
+  }, [page]);
+
   return (
     <section className="sec" id="surfaces" aria-labelledby="surfaces-title">
       <div className="shell">
@@ -23,11 +56,11 @@ export function Surfaces() {
         </p>
 
         <div className="surfaces">
-          {featured.map((client) => (
-            <article className="surface" key={client.id}>
+          {slots.map((client, index) => (
+            <article className="surface" key={`${index}-${client.id}`}>
               <span className="surface__meta">{client.tier}</span>
               <h3>{client.name}</h3>
-              <p>{client.mechanism}</p>
+              <p title={client.mechanism}>{client.mechanism}</p>
               <code>{client.install}</code>
               <a href={client.docs}>install notes ↗</a>
             </article>

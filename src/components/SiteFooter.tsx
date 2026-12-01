@@ -1,5 +1,6 @@
 import { DOCS_LINKS, GITHUB, PYPI } from "../data";
 import { Mark } from "./Mark";
+import { Picture } from "./Picture";
 import { Version } from "./Version";
 
 export function SiteFooter({ root = false }: { root?: boolean }) {
@@ -57,7 +58,13 @@ export function SiteFooter({ root = false }: { root?: boolean }) {
       </div>
 
       <div className="footer__plate" aria-hidden="true">
-        <img className="footer__plate-mark" src="/assets/mark.png" alt="" loading="lazy" decoding="async" />
+        <Picture
+          className="footer__plate-mark"
+          src="/assets/mark.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <span className="footer__plate-word">SUTRA</span>
       </div>
     </footer>

@@ -175,6 +175,7 @@ export function Integrations() {
             className="docs-hero__art"
             src="/assets/art/clasp.png"
             caption="plate ii · the coupling"
+            loading="eager"
           />
         </div>
       </header>
