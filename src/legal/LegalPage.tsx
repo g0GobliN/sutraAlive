@@ -9,7 +9,7 @@ import { SiteHeader } from "../components/SiteHeader";
 export type LegalKind = "privacy" | "terms" | "contact" | "security" | "license" | "recovery";
 
 const EMAIL = "hello@vishalgurung.com.np";
-const INSTAGRAM = "https://instagram.com/goblin01_";
+const INSTAGRAM = "https://instagram.com/sutra.alive";
 const UPDATED = "21 November 2026";
 
 /* Mirrors https://github.com/g0GobliN/sutra/blob/main/LICENSE, verbatim. */
@@ -204,7 +204,7 @@ function Contact() {
         </a>
         <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
           <span>instagram</span>
-          <strong>@goblin01_</strong>
+          <strong>@sutra.alive</strong>
         </a>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">
           <span>github</span>
