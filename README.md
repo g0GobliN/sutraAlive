@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/assets/og.png" alt="SUTRA — the stone gate mark and wordmark" width="100%">
+  <img src="https://raw.githubusercontent.com/g0GobliN/sutraAlive/main/public/assets/sutra-cover.png" alt="SUTRA — the winged stone guard beside the wordmark on a navy field. Less output. More signal." width="100%">
 </p>
 
 # SUTRA
